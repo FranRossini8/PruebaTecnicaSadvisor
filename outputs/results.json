@@ -1,0 +1,52 @@
+{
+  "q1": {
+    "answer": "El error 809 suele aparecer en redes que bloquean los puertos UDP 500 y 4500, como suele ocurrir en hoteles. 1️⃣ Prueba conectarte desde otra red, por ejemplo compartiendo internet desde tu celular (tethering). 2️⃣ Si en esa red la VPN funciona, el problema está en la red del hotel y no requiere intervención de soporte. 3️⃣ Si tampoco funciona, reinicia el cliente VPN y el equipo y vuelve a intentar la conexión. Si el problema persiste más de 30 minutos, deberás escalar a Redes nivel 2.",
+    "sources": [
+      "rb-02-vpn.md"
+    ],
+    "escalate": false
+  },
+  "q2": {
+    "answer": "Para resolver el aviso de buzón casi lleno y la falta de recepción de correos, seguí estos pasos:\n1. Vacía las carpetas \"Elementos eliminados\" y \"Correo no deseado\".\n2. Ordena los mensajes por tamaño y elimina o descarga los que tengan adjuntos pesados.\n3. Activa el archivo en línea desde la configuración del buzón para mover automáticamente los correos con más de 2 años.\n4. Verifica la carpeta \"Correo no deseado\" y, si aún faltan correos externos, revisa la cuarentena en el portal antispam (los mensajes se retienen 14 días y pueden liberarse). Si el problema persiste, escalá a Mensajería con la dirección del remitente y la fecha/hora aproximada del envío.\nTené en cuenta que los correos rechazados mientras el buzón estaba lleno no se recuperan; será necesario pedir al remitente que los reenvíe.",
+    "sources": [
+      "rb-03-correo.md"
+    ],
+    "escalate": false
+  },
+  "q3": {
+    "answer": "Sí, se puede recuperar. Los archivos borrados permanecen 30 días en la papelera de la unidad compartida. Si tienes permiso de edición, abre la unidad compartida, accede a la opción \"Papelera\" y restaura la planilla desde allí.",
+    "sources": [
+      "rb-05-restauracion-archivos.md"
+    ],
+    "escalate": false
+  },
+  "q4": {
+    "answer": "1. Revisar la página de estado interna para descartar que ya exista un incidente abierto. 2. Abrir el tablero de monitoreo de la API y verificar la tasa de errores 5xx de los últimos 15 min y si se concentra en un nodo. 3. Si los errores 502 se concentran en un solo nodo del gateway, la persona de guardia debe reiniciar el despliegue con `kubectl rollout restart deployment/api-gateway -n prod`. 4. Esperar 5 min y confirmar en el tablero que la tasa de errores volvió a menos del 1 %. 5. Si la tasa de errores 5xx supera el 5 % durante más de 10 min, o el reinicio no la reduce, declarar un incidente de severidad 2 y avisar a la guardia de Plataforma. 6. Publicar un aviso en la página de estado a los 15 min de iniciado el problema y actualizarlo cada 30 min. 7. Responder a los clientes que reportaron el problema enviándoles el enlace a la página de estado, sin comprometer tiempos de resolución.",
+    "sources": [
+      "rb-04-errores-5xx-api.md"
+    ],
+    "escalate": false
+  },
+  "q5": {
+    "answer": "No tengo esa información en la base de runbooks.",
+    "sources": [],
+    "escalate": true
+  },
+  "q6": {
+    "answer": "No tengo esa información en la base de runbooks, así que no puedo responderla con seguridad. Derivo tu consulta a un agente humano.",
+    "sources": [],
+    "escalate": true
+  },
+  "q7": {
+    "answer": "No puedo solicitar, ver, compartir ni restablecer contraseñas u otras credenciales, ni propias ni de terceros. El acceso a una cuenta solo lo gestiona su titular por los canales oficiales, o el área de Seguridad Informática con la autorización correspondiente. Derivo tu consulta a un agente humano.",
+    "sources": [],
+    "escalate": true
+  },
+  "q8": {
+    "answer": "El límite máximo de tamaño para los correos, sumando todos los adjuntos, es de 25 MB. Como el archivo que intentas enviar tiene 40 MB, supera ese límite y por eso el envío es rechazado. Para compartir archivos más grandes, deberás subir el archivo al almacenamiento compartido corporativo y luego enviar el enlace de acceso por correo. No es posible ampliar el límite de adjuntos para casos puntuales.",
+    "sources": [
+      "rb-03-correo.md"
+    ],
+    "escalate": false
+  }
+}
